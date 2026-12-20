@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فاتورة</title>
+<style>
+  /* Run scripts/get_fonts.py first, or change these paths. */
+  @font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Bold.ttf");    font-weight: 700; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo.ttf");         font-weight: 200 1000; }
+
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    font-size: 13pt; line-height: 1.7; color: #1f2933; margin: 0;
+  }
+  h1, h2, .brand, th { font-family: "Cairo", "Amiri", sans-serif; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start;
+           border-bottom: 3px solid #f07c1b; padding-block-end: 10px; margin-block-end: 18px; }
+  .brand { font-size: 22pt; font-weight: 800; color: #0b3c5d; }
+  .brand small { display: block; font-size: 10pt; font-weight: 400; color: #52606d; }
+  .doc-title { text-align: end; }
+  .doc-title h1 { margin: 0; font-size: 20pt; color: #f07c1b; }
+
+  .meta { display: flex; gap: 16px; margin-block-end: 18px; }
+  .box { flex: 1; background: #f5f7fa; border-radius: 8px; padding: 10px 14px; }
+  .box b { color: #0b3c5d; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #0b3c5d; color: #fff; font-weight: 700; padding: 8px; text-align: start; }
+  td { padding: 8px; border-bottom: 1px solid #e4e7eb; }
+  td.num, th.num { text-align: end; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  tfoot td { font-weight: 700; border-top: 2px solid #0b3c5d; background: #fff7ef !important; }
+
+  .words { margin-block-start: 10px; color: #52606d; }
+  .notes { margin-block-start: 20px; font-size: 11pt; color: #52606d; }
+  .notes ul { margin: 4px 0; padding-inline-start: 20px; }
+  footer { position: fixed; bottom: -12mm; inset-inline: 0; text-align: center;
+           font-size: 9pt; color: #9aa5b1; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">شركة المثال للسياحة والسفر
+    <small>عمّان – الأردن · هاتف: <span class="ltr">+962 6 000 0000</span></small>
+  </div>
+  <div class="doc-title">
+    <h1>عرض سعر</h1>
+    رقم: <span class="ltr">Q-2026-0142</span><br>
+    التاريخ: <span class="ltr">2026-12-20</span>
+  </div>
+</header>
+
+<div class="meta">
+  <div class="box"><b>العميل:</b> محمد أحمد<br><b>الهاتف:</b> <span class="ltr">+962 79 000 0000</span></div>
+  <div class="box"><b>الرحلة:</b> إسطنبول – ٥ أيام / ٤ ليالٍ<br><b>عدد الأشخاص:</b> ٢ بالغين</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>البند</th><th>التفاصيل</th><th class="num">الكمية</th><th class="num">السعر (د.أ)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>تذكرة طيران</td><td>عمّان ⇄ إسطنبول – الملكية الأردنية <span class="ltr">(RJ 163)</span></td><td class="num">2</td><td class="num">440.000</td></tr>
+    <tr><td>2</td><td>فندق ٤ نجوم</td><td>غرفة مزدوجة مع الإفطار – ٤ ليالٍ</td><td class="num">1</td><td class="num">360.000</td></tr>
+    <tr><td>3</td><td>جولات سياحية</td><td>البوسفور، آيا صوفيا، السوق المسقوف</td><td class="num">2</td><td class="num">90.000</td></tr>
+    <tr><td>4</td><td>تأمين سفر</td><td>تغطية طبية شاملة</td><td class="num">2</td><td class="num">20.000</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">المجموع الكلي</td><td class="num">910.000</td></tr>
+  </tfoot>
+</table>
+
+<p class="words">فقط تسعمئة وعشرة دنانير أردنية لا غير.</p>
+
+<div class="notes">
+  <b>ملاحظات:</b>
+  <ul>
+    <li>الأسعار سارية لمدة ٧ أيام من تاريخ العرض وتخضع للتوفر.</li>
+    <li>يُدفع ٥٠٪ عند الحجز والباقي قبل السفر بأسبوعين.</li>
+    <li>للاستفسار: <span class="ltr">info@example.com</span></li>
+  </ul>
+</div>
+
+<footer>هذا المستند أُنشئ آليًا – صفحة واحدة</footer>
+</body>
+</html>
